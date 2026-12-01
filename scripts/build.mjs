@@ -6,6 +6,7 @@ import * as dimuonFigures from './figures/dimuon.mjs';
 import { attention, vote } from './figures/nanogpt.mjs';
 import * as animated from './figures/animated.mjs';
 import * as klFigures from './figures/kl.mjs';
+import * as golfFigures from './figures/golf.mjs';
 
 const origin = 'https://romeerp.github.io';
 const posts = JSON.parse(fs.readFileSync('content/posts.json', 'utf8')).sort((a,b)=>b.date.localeCompare(a.date));
@@ -62,12 +63,13 @@ for (const post of posts) {
     }
   }});
   let content=md.parse(post.markdown).replace('<!--NANO_ATTENTION-->',attention).replace('<!--NANO_VOTE-->',vote).replace('<!--CASEOPS_DEMO-->',demo).replace('<!--TTT_DIAGRAM-->',animated.ttt).replace('<!--CASEOPS_SHARING-->',animated.caseops);
+  for (const [name, figure] of Object.entries(golfFigures)) content=content.replace('<!--GOLF_'+name.toUpperCase()+'-->',figure);
   for (const [name, figure] of Object.entries(klFigures)) content=content.replace('<!--KL_'+name.toUpperCase()+'-->',figure);
   for (const [name, figure] of Object.entries({...dimuonFigures,sandwich:animated.sandwich,splitk:animated.splitk})) content=content.replace('<!--DIMUON_'+name.toUpperCase()+'-->',figure);
   const next=posts.find(x=>x.slug!==post.slug);
   const body=`<main id="main" class="article-main"><a class="back-link" href="/#writing">← All writing</a><article>
 <header class="article-header"><p class="eyebrow">${escape(post.category)}</p><h1>${escape(post.title)}</h1><p class="dek">${escape(post.description)}</p><div class="article-meta"><time datetime="${post.date}">${date(post)}</time><span aria-hidden="true">·</span><span>${minutes(post)} min read</span></div></header>
-<details class="contents"><summary>On this page</summary><nav aria-label="Article contents"><ol>${toc.map(t=>`<li><a href="#${t.id}">${t.label}</a></li>`).join('')}</ol></nav></details>
+${toc.length ? `<details class="contents"><summary>On this page</summary><nav aria-label="Article contents"><ol>${toc.map(t=>`<li><a href="#${t.id}">${t.label}</a></li>`).join('')}</ol></nav></details>` : ''}
 <div class="prose">${content}</div></article>
 ${next ? `<aside class="next-post" aria-label="More writing"><p class="eyebrow">More writing</p><a href="/${next.slug}/">${escape(next.title)} <span aria-hidden="true">→</span></a></aside>` : ''}</main>`;
   fs.mkdirSync(path.join('docs',post.slug),{recursive:true});
