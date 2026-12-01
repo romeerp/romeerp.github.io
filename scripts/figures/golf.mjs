@@ -16,7 +16,7 @@ const xsB = [20, 94, 168, 340, 414, 488];
 const after = xsB.map((x, i) => doc(x, rowB, i + 1)).join('');
 
 export const ttt = `<figure class="golf-figure" aria-label="Phased TTT">
-<svg viewBox="0 0 660 340" role="img" aria-labelledby="ttt-svg-title ttt-svg-desc">
+<svg viewBox="0 0 660 326" role="img" aria-labelledby="ttt-svg-title ttt-svg-desc">
 <title id="ttt-svg-title">Per-document TTT compared with phased TTT</title>
 <desc id="ttt-svg-desc">Top: each document trains its own LoRA adapter, which is reset at the end of the document; the base model never changes. Bottom: the same per-document LoRA, plus a pause after every few documents to train the base model on the already-scored documents. Later documents start from the updated base.</desc>
 <defs><marker id="g-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="currentColor" stroke-width="1.6"/></marker></defs>
@@ -38,8 +38,7 @@ ${update(566, rowB, 86, 'on docs 4–6')}
 <text class="g-legend g-base-label" x="20" y="${rowB + H + 56}">base v0</text>
 <text class="g-legend g-v1-label" x="340" y="${rowB + H + 56}">base v1</text>
 <text class="g-legend g-v2-label" x="609" y="${rowB + H + 56}" text-anchor="middle">v2 →</text>
-</svg>
-<p class="g-foot">Three documents per phase to keep it readable. The first version did one pause after 2,000 documents; the multi-phase version used several shorter phases. Earlier scores never change.</p></figure>`;
+</svg></figure>`;
 
 // ---- CaseOps: case-sensitive vs CaseOps ----
 const tok = (t, op = false) => `<span class="g-tok${op ? ' g-op' : ''}">${t}</span>`;
@@ -48,10 +47,7 @@ const row = (word, toks) => `<div class="g-case-row"><span class="g-word">${word
 export const caseops = `<figure class="golf-figure" aria-label="CaseOps">
 <div class="g-compare">
 <div class="g-col"><p class="g-col-title">Case-sensitive tokenizer</p>
-${row('apple', tok('apple'))}${row('Apple', tok('Apple'))}${row('APPLE', tok('AP') + tok('PLE'))}
-<p class="g-col-foot">Three unrelated token sequences. The model has to learn separately that they mean the same thing.</p></div>
+${row('apple', tok('apple'))}${row('Apple', tok('Apple'))}${row('APPLE', tok('AP') + tok('PLE'))}</div>
 <div class="g-col g-col-new"><p class="g-col-title">CaseOps</p>
-${row('apple', tok('apple'))}${row('Apple', tok('TITLE', true) + tok('apple'))}${row('APPLE', tok('ALLCAPS', true) + tok('apple'))}
-<p class="g-col-foot">One shared token, plus an operator that works the same way on every word.</p></div>
-</div>
-<p class="g-foot">Token splits are illustrative; real BPE pieces depend on the vocabulary. Scores are still computed against the original text's bytes, so the operators don't make the metric easier.</p></figure>`;
+${row('apple', tok('apple'))}${row('Apple', tok('TITLE', true) + tok('apple'))}${row('APPLE', tok('ALLCAPS', true) + tok('apple'))}</div>
+</div></figure>`;
