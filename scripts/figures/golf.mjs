@@ -15,8 +15,7 @@ const before = [1, 2, 3, 4, 5, 6].map((n, i) => doc(20 + i * STEP, rowA, n)).joi
 const xsB = [20, 94, 168, 340, 414, 488];
 const after = xsB.map((x, i) => doc(x, rowB, i + 1)).join('');
 
-export const ttt = `<figure class="golf-figure" aria-labelledby="ttt-title">
-<figcaption id="ttt-title"><span class="g-kicker">Phased TTT</span><strong>Scored documents also train the base model.</strong></figcaption>
+export const ttt = `<figure class="golf-figure" aria-label="Phased TTT">
 <svg viewBox="0 0 660 340" role="img" aria-labelledby="ttt-svg-title ttt-svg-desc">
 <title id="ttt-svg-title">Per-document TTT compared with phased TTT</title>
 <desc id="ttt-svg-desc">Top: each document trains its own LoRA adapter, which is reset at the end of the document; the base model never changes. Bottom: the same per-document LoRA, plus a pause after every few documents to train the base model on the already-scored documents. Later documents start from the updated base.</desc>
@@ -46,8 +45,7 @@ ${update(566, rowB, 86, 'on docs 4–6')}
 const tok = (t, op = false) => `<span class="g-tok${op ? ' g-op' : ''}">${t}</span>`;
 const row = (word, toks) => `<div class="g-case-row"><span class="g-word">${word}</span><span class="g-arrow" aria-hidden="true">→</span><span class="g-toks">${toks}</span></div>`;
 
-export const caseops = `<figure class="golf-figure" aria-labelledby="caseops-title">
-<figcaption id="caseops-title"><span class="g-kicker">CaseOps</span><strong>Capitalization becomes an operator, not a new spelling.</strong></figcaption>
+export const caseops = `<figure class="golf-figure" aria-label="CaseOps">
 <div class="g-compare">
 <div class="g-col"><p class="g-col-title">Case-sensitive tokenizer</p>
 ${row('apple', tok('apple'))}${row('Apple', tok('Apple'))}${row('APPLE', tok('AP') + tok('PLE'))}
