@@ -234,3 +234,5 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .g-tok.g-op{background:transparent;color:#d6b690;border:1px solid #d6b690}
 .g-col-foot{margin:12px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
 @media (max-width:620px){.g-compare{grid-template-columns:1fr}.golf-figure{padding:20px 14px 16px}}
+.post-image{margin:34px 0 38px}
+.post-image img{display:block;width:100%;height:auto;border-radius:8px}
