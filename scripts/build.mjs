@@ -40,10 +40,10 @@ ${posts.map(p=>`<article class="post-row"><div class="post-meta"><time datetime=
 </section></main>`;
 fs.writeFileSync('docs/index.html', shell({title:'Romeer Pillay',description:'Romeer Pillay, a junior at UT Austin interested in deep learning and language modeling.',body:index}));
 
-const demo = `<figure class="case-demo" aria-labelledby="case-demo-title"><figcaption id="case-demo-title"><span class="eyebrow">Try the case transform</span><span class="demo-note">Before BPE tokenization</span></figcaption>
+const demo = `<figure class="case-demo" aria-labelledby="case-demo-title"><figcaption id="case-demo-title"><span class="eyebrow">Try the case transform</span></figcaption>
 <label for="case-input">Original text</label><input id="case-input" type="text" value="The NASA Launch" maxlength="200" autocomplete="off" spellcheck="false">
 <div class="example-buttons" aria-label="Example text"><button type="button" data-example="The NASA Launch">Title & all caps</button><button type="button" data-example="iPhone OpenAI">Mixed case</button><button type="button" data-example="Hello, café!">With punctuation</button></div>
-<p class="demo-label">CaseOps representation</p><output id="case-output" aria-live="polite"></output><p class="demo-label">Decoded back</p><output id="case-decoded"></output><p class="demo-foot">Same text. Shared lowercase pieces. Capitalization travels as operators.</p></figure>`;
+<p class="demo-label">CaseOps representation</p><output id="case-output" aria-live="polite"></output><p class="demo-label">Decoded back</p><output id="case-decoded"></output></figure>`;
 
 
 for (const post of posts) {
